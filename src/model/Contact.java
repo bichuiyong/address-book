@@ -31,9 +31,9 @@ public class Contact {
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder("Contact:\n");
-        sb.append("Name   ").append(name).append('\n');
-        sb.append("Phone  ").append(phone).append('\n');
-        sb.append("Email  ").append(email).append('\n');
+        sb.append("Name   ").append(name).append(" -- ");
+        sb.append("Phone  ").append(phone).append(" -- ");
+        sb.append("Email  ").append(email).append(" -- ");
         sb.append("Group  ").append(group);
         return sb.toString();
     }
