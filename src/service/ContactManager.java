@@ -11,7 +11,7 @@ public final class ContactManager {
 
     private List<Contact> contactsList = new ArrayList<>();
     private Set<Contact> contactsSet = new HashSet<>();
-    private Map<String, Contact> contactsMap = new HashMap<>();
+    private Map<String, List<Contact>> contactsGroup = new HashMap<>();
 
 
     public void menu(Scanner sc) {
@@ -25,32 +25,45 @@ public final class ContactManager {
             System.out.println("4. Найти контакт");
             System.out.println("5. Просмотр контактов по группе");
             System.out.println("0. Выход");
-            System.out.print("Ввод: ");
+            System.out.print("\nВвод: ");
 
             String input = readFromConsole(sc);
 
             switch (input) {
                 case "1":
                     addNewContact(sc);
+                    break;
 
                 case "2":
+                    System.out.println("Удалить контакт...");
+
+                    break;
 
                 case "3":
+                    System.out.println("Просмотреть все контакты...");
+
+                    break;
 
                 case "4":
+                    System.out.println("Найти контакт...");
+
+                    break;
 
                 case "5":
+                    System.out.println("Просмотр контактов по группе...");
+                    break;
 
                 case "0":
+                    System.out.println("\nЗавершение программы...");
                     sc.close();
                     exit = false;
+                    break;
 
                 default:
-                    System.out.println("Некорректный ввод! Попробуйте снова");
+                    System.out.println("\nНекорректный ввод! Попробуйте снова\n");
+                    break;
             }
         }
-
-
     }
 
     private String readFromConsole(Scanner sc) {
@@ -69,7 +82,23 @@ public final class ContactManager {
                                     email,
                                     contactGroup
         );
-        
+
+        if (contactsSet.contains(newContact)) {
+            System.out.println("Контакт с такими данными уже существует в книге контактов!");
+            return;
+        }
+
+        contactsList.add(newContact);
+        contactsSet.add(newContact);
+        addToGroup(newContact);
+
+        System.out.println("\nКонтакт успешно сохранен...\n");
+    }
+
+    private void addToGroup(Contact newContact) {
+        List<Contact> contactsListNewOrExist = contactsGroup.getOrDefault(newContact.getGroup(), new ArrayList<>());
+        contactsListNewOrExist.add(newContact);
+        contactsGroup.put(newContact.getGroup(), contactsListNewOrExist);
     }
 
     private String readName(Scanner sc) {
@@ -101,7 +130,7 @@ public final class ContactManager {
                 return normalized;
             }
 
-            System.out.print("Ошибка: Введите номер ф формате +999888777555 или 0999888777\n");
+            System.out.println("\nОшибка: Введите номер в формате +999888777555 или 0999888777");
         }
     }
 
@@ -123,7 +152,7 @@ public final class ContactManager {
             String email = sc.nextLine().trim();
 
             if (email.isEmpty()) {
-                System.out.println("Ошибка: поле не может быть пустым\n");
+                System.out.println("\nОшибка: поле не может быть пустым\n");
                 continue;
             }
 
@@ -131,7 +160,7 @@ public final class ContactManager {
                 return email;
             }
 
-            System.out.println("Ошибка: Некорректный Email, попробуйте снова\n");
+            System.out.println("\nОшибка: Некорректный Email, попробуйте снова");
         }
     }
 
@@ -141,7 +170,7 @@ public final class ContactManager {
 
     private String readContactGroup(Scanner sc) {
         while (true) {
-            System.out.print("Введите название группы\nв которую будет помещен контакт: ");
+            System.out.print("Введите название группы: ");
             String group = sc.nextLine().trim();
 
             if (!group.isEmpty()) {
