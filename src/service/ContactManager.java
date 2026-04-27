@@ -40,7 +40,7 @@ public final class ContactManager {
                     break;
 
                 case "3":
-                    System.out.println("Просмотреть все контакты...");
+                    showAllContacts();
 
                     break;
 
@@ -68,6 +68,16 @@ public final class ContactManager {
 
     private String readFromConsole(Scanner sc) {
         return sc.nextLine();
+    }
+
+    private void showAllContacts() {
+        System.out.println();
+
+        for (Contact contact : contactsList) {
+            System.out.println(contact.toString());
+        }
+
+        System.out.println();
     }
 
     private void addNewContact(Scanner sc) {
