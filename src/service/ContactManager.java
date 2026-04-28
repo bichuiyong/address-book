@@ -45,7 +45,7 @@ public final class ContactManager {
                     break;
 
                 case "4":
-                    System.out.println("Найти контакт...");
+                    findContactByName(sc);
 
                     break;
 
@@ -64,6 +64,26 @@ public final class ContactManager {
                     break;
             }
         }
+    }
+
+    private void findContactByName(Scanner sc) {
+        String name = readName(sc);
+        Contact findContact = checkContactExistOrNot(name);
+
+        if (findContact != null) {
+            System.out.println(findContact.toString());
+            return;
+        }
+
+        System.out.println("Контакт не был найден...");
+    }
+
+    private Contact checkContactExistOrNot(String name) {
+        for (Contact contact : contactsList) {
+            if (contact.getName().equalsIgnoreCase(name)) return contact;
+        }
+
+        return null;
     }
 
     private String readFromConsole(Scanner sc) {
